@@ -1,0 +1,6 @@
+{
+  "name": "Kawaii Scrapbook Birthday Surprise",
+  "description": "An interactive Japanese diary-inspired kawaii birthday scrapbook featuring custom inline text editing, interactive birthday cake candles, photo polaroids, music box BGM, and confetti celebrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

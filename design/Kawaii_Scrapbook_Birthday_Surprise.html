@@ -1,0 +1,1076 @@
+<!DOCTYPE html><html lang="en"><head></head><body class="min-h-screen flex flex-col items-center justify-start p-2 sm:p-6 lg:p-10"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Scrapbook Birthday Surprise ✨</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Gaegu, Kalam, Nunito, Cherry Bomb One / Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Kalam:wght@300;400;700&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Short+Stack&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'pastel-blue': '#D2E7F9',
+            'pastel-yellow': '#FFF2B2',
+            'pastel-cream': '#FDFBF7',
+            'pastel-pink': '#FCD5CE',
+            'pastel-lavender': '#E2DCF7',
+            'cute-purple': '#7B61FF',
+            'cute-pink': '#FA84A0',
+            'cute-coral': '#FF6B6B',
+            'scrapbook-ink': '#33272A',
+          },
+          fontFamily: {
+            hand: ['"Gaegu"', 'cursive'],
+            script: ['"Kalam"', 'cursive'],
+            sans: ['"Nunito"', 'sans-serif'],
+            fun: ['"Short Stack"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Paper and Scrapbook Aesthetics */
+    body {
+      background-color: #f7f1e5;
+      background-image: 
+        radial-gradient(#ded2be 1px, transparent 1px),
+        repeating-linear-gradient(45deg, rgba(235, 222, 204, 0.4) 0px, rgba(235, 222, 204, 0.4) 2px, transparent 2px, transparent 8px);
+      background-size: 24px 24px;
+      color: #382c26;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .paper-texture {
+      background-color: #fffef9;
+      background-image: radial-gradient(#e5dec9 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+      box-shadow: 0 10px 25px -5px rgba(90, 60, 40, 0.1), 0 8px 10px -6px rgba(90, 60, 40, 0.06);
+    }
+
+    .gingham-pattern {
+      background-color: #fff9e6;
+      background-image: 
+        linear-gradient(90deg, rgba(254, 215, 170, 0.4) 50%, transparent 50%),
+        linear-gradient(rgba(254, 215, 170, 0.4) 50%, transparent 50%);
+      background-size: 24px 24px;
+    }
+
+    .blue-gingham {
+      background-color: #f0f7ff;
+      background-image: 
+        linear-gradient(90deg, rgba(186, 215, 248, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(186, 215, 248, 0.45) 50%, transparent 50%);
+      background-size: 26px 26px;
+    }
+
+    /* Washi Tape styling */
+    .washi-tape {
+      position: absolute;
+      height: 26px;
+      opacity: 0.88;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      backdrop-filter: blur(1px);
+      z-index: 20;
+    }
+    .washi-tape::before, .washi-tape::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: transparent;
+    }
+    .washi-tape-pink {
+      background: repeating-linear-gradient(45deg, #fbcfe8, #fbcfe8 6px, #f472b6 6px, #f472b6 12px);
+    }
+    .washi-tape-blue {
+      background: repeating-linear-gradient(-45deg, #bae6fd, #bae6fd 6px, #7dd3fc 6px, #7dd3fc 12px);
+    }
+    .washi-tape-yellow {
+      background: repeating-linear-gradient(90deg, #fef08a, #fef08a 8px, #fde047 8px, #fde047 16px);
+    }
+    .washi-tape-dots {
+      background-color: #e9d5ff;
+      background-image: radial-gradient(#a855f7 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+    }
+
+    /* Floating / bouncing animations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 6px rgba(255, 170, 0, 0.8)); }
+      25% { transform: scale(1.08, 0.95) translateY(-2px); filter: drop-shadow(0 0 10px rgba(255, 120, 0, 0.9)); }
+      50% { transform: scale(0.92, 1.05) translateY(-1px) rotate(-3deg); filter: drop-shadow(0 0 7px rgba(255, 200, 50, 0.85)); }
+      75% { transform: scale(1.04, 0.98) translateY(-3px) rotate(2deg); filter: drop-shadow(0 0 9px rgba(255, 140, 20, 0.95)); }
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 3.5s ease-in-out infinite;
+    }
+    .animate-wiggle {
+      animation: wiggle 2s ease-in-out infinite;
+    }
+    .flame-anim {
+      animation: flameFlicker 0.4s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+    .animate-pulse-heart {
+      animation: pulseHeart 1.5s ease-in-out infinite;
+    }
+
+    /* Stamp & Polaroid */
+    .polaroid {
+      background: white;
+      padding: 12px 12px 38px 12px;
+      box-shadow: 0 8px 20px rgba(70, 50, 30, 0.12), 0 2px 6px rgba(0,0,0,0.06);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .polaroid:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      z-index: 30;
+      box-shadow: 0 16px 30px rgba(70, 50, 30, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdfbf7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fcd5ce;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f87171;
+    }
+
+    /* Editable subtle hint */
+    [contenteditable="true"]:hover {
+      outline: 2px dashed #f472b6;
+      border-radius: 4px;
+      cursor: text;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px solid #ec4899;
+      background-color: rgba(255, 240, 245, 0.6);
+      border-radius: 4px;
+    }
+
+    /* Mobile Screen Frame Container for Desktop view */
+    .phone-mockup {
+      width: 100%;
+      max-width: 440px;
+      min-height: 880px;
+      border-radius: 48px;
+      box-shadow: 0 25px 50px -12px rgba(60, 40, 20, 0.25), 0 0 0 12px #262626, 0 0 0 14px #e5e5e5;
+    }
+  </style>
+
+
+
+  <!-- Desktop Header & Mode Controls -->
+  <header class="w-full max-w-5xl mb-6 flex flex-wrap items-center justify-between gap-4 px-4 py-3 bg-white/80 backdrop-blur-md rounded-2xl border-2 border-amber-100 shadow-sm">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl animate-bounce">🎂</span>
+      <div>
+        <h1 class="text-xl font-bold text-pink-600 font-script tracking-wide flex items-center gap-2">
+          Kawaii Scrapbook Birthday Surprise 
+          <span class="text-xs bg-pink-100 text-pink-600 px-2 py-0.5 rounded-full font-sans font-semibold">Interactive</span>
+        </h1>
+        <p class="text-xs text-stone-500 font-sans">Inspired by cutie-page &amp; Japanese diary scrapbooking • Click any text to customize</p>
+      </div>
+    </div>
+
+    <!-- Quick Navigation / Step Indicator -->
+    <div class="flex items-center gap-1.5 overflow-x-auto py-1 px-2 bg-amber-50/70 rounded-full border border-amber-200/60">
+      <button onclick="goToScreen(1)" id="tab-1" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-stone-600 hover:bg-pink-100">1. Welcome</button>
+      <button onclick="goToScreen(2)" id="tab-2" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-stone-600 hover:bg-pink-100">2. Greeting</button>
+      <button onclick="goToScreen(3)" id="tab-3" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-stone-600 hover:bg-pink-100">3. Blow Cake 🕯️</button>
+      <button onclick="goToScreen(4)" id="tab-4" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-stone-600 hover:bg-pink-100">4. Letter 💌</button>
+      <button onclick="goToScreen(5)" id="tab-5" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-stone-600 hover:bg-pink-100">5. Memories 📷</button>
+      <button onclick="goToScreen(6)" id="tab-6" class="px-3 py-1 text-xs font-bold rounded-full transition-all bg-pink-500 text-white shadow-sm">6. Surprise 🎁</button>
+    </div>
+
+    <!-- Music & Sparkle Quick Buttons -->
+    <div class="flex items-center gap-2">
+      <button id="bgm-toggle" onclick="toggleCuteMusic()" class="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-100 hover:bg-yellow-200 text-yellow-800 text-xs font-bold rounded-full transition-all border border-yellow-300 shadow-sm active:scale-95">
+        <span id="music-icon">🎵</span> <span id="music-text">Play BGM</span>
+      </button>
+      <button onclick="triggerConfettiCannon()" class="px-3 py-1.5 bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-bold rounded-full transition-all border border-purple-300 shadow-sm active:scale-95">
+        🎉 Confetti!
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Smartphone Viewport Container -->
+  <main class="phone-mockup relative overflow-hidden bg-[#FFFDF9] flex flex-col justify-between my-2">
+    
+    <!-- Phone Notch & Dynamic Island Bar -->
+    <div class="sticky top-0 z-50 bg-[#FFFDF9]/90 backdrop-blur-sm px-7 pt-3 pb-2 flex justify-between items-center border-b border-pink-100/60">
+      <span class="text-xs font-black text-stone-600 font-sans" id="clock-display">11:42</span>
+      <!-- Dynamic Island Pill -->
+      <div class="w-24 h-4 bg-stone-900 rounded-full flex items-center justify-center gap-1.5 px-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-stone-700"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse"></div>
+      </div>
+      <div class="flex items-center gap-1 text-[11px] text-stone-500 font-bold">
+        <span>5G</span>
+        <span>100% 🔋</span>
+      </div>
+    </div>
+
+    <!-- Hanging Birthday Bunting Garland at top -->
+    <div class="relative w-full h-8 overflow-hidden pointer-events-none select-none z-30">
+      <svg class="w-full h-8" viewBox="0 0 400 30" preserveAspectRatio="none">
+        <path d="M0,5 Q50,18 100,5 Q150,18 200,5 Q250,18 300,5 Q350,18 400,5" fill="none" stroke="#e2b998" stroke-width="1.5" stroke-dasharray="3,3"></path>
+        <!-- Bunting Triangles -->
+        <polygon points="20,7 35,24 50,7" fill="#FCD5CE"></polygon>
+        <polygon points="70,10 85,27 100,10" fill="#BAE6FD"></polygon>
+        <polygon points="120,8 135,25 150,8" fill="#FEF08A"></polygon>
+        <polygon points="170,10 185,27 200,10" fill="#E9D5FF"></polygon>
+        <polygon points="220,8 235,25 250,8" fill="#FBCFE8"></polygon>
+        <polygon points="270,10 285,27 300,10" fill="#BAE6FD"></polygon>
+        <polygon points="320,8 335,25 350,8" fill="#FEF08A"></polygon>
+        <polygon points="370,10 385,27 400,10" fill="#FCD5CE"></polygon>
+      </svg>
+    </div>
+
+    <!-- ==================== SCREEN 1: WELCOME SCREEN ==================== -->
+    <section id="screen-1" class="screen-panel flex-1 flex flex-col items-center justify-between p-6 blue-gingham relative hidden">
+      <!-- Decorative Washi Tapes -->
+      <div class="washi-tape washi-tape-pink top-3 left-6 w-28 -rotate-6 rounded-sm"></div>
+      <div class="washi-tape washi-tape-yellow top-4 right-6 w-24 rotate-3 rounded-sm"></div>
+
+      <!-- Cute Sticker Badge -->
+      <div class="mt-4 bg-white/90 px-4 py-1.5 rounded-full border border-pink-300 shadow-sm flex items-center gap-2">
+        <span class="text-sm">🍒</span>
+        <span class="text-xs font-bold text-pink-700 tracking-wider uppercase font-hand text-base">Birthday Edition 2025</span>
+        <span class="text-sm">✨</span>
+      </div>
+
+      <!-- Centerpiece Gift Box & Scrapbook Card -->
+      <div class="my-auto w-full flex flex-col items-center text-center">
+        <!-- Floating Elements -->
+        <div class="relative w-64 h-64 flex items-center justify-center">
+          <!-- Floating Stars & Ribbons -->
+          <span class="absolute top-2 left-4 text-2xl animate-float">⭐</span>
+          <span class="absolute top-8 right-6 text-2xl animate-float">💖</span>
+          <span class="absolute bottom-6 left-6 text-xl animate-float">🎀</span>
+          <span class="absolute bottom-8 right-4 text-2xl animate-float">🧸</span>
+
+          <!-- Gift Box Illustration (SVG Kawaii Style) -->
+          <div class="relative cursor-pointer transition-transform hover:scale-105 active:scale-95 group" onclick="goToScreen(2)">
+            <svg class="w-48 h-48 drop-shadow-xl" viewBox="0 0 200 200">
+              <!-- Box Shadow -->
+              <ellipse cx="100" cy="180" rx="60" ry="12" fill="#000" opacity="0.08"></ellipse>
+              <!-- Gift Base -->
+              <rect x="40" y="80" width="120" height="90" rx="16" fill="#FDE047" stroke="#33272A" stroke-width="3.5"></rect>
+              <rect x="40" y="80" width="120" height="90" rx="16" fill="url(#boxPattern)"></rect>
+              <!-- Vertical Ribbon -->
+              <rect x="88" y="80" width="24" height="90" fill="#FF6B8B" stroke="#33272A" stroke-width="3"></rect>
+              <!-- Box Lid -->
+              <rect x="32" y="65" width="136" height="26" rx="8" fill="#FBBF24" stroke="#33272A" stroke-width="3.5"></rect>
+              <rect x="86" y="65" width="28" height="26" fill="#FF6B8B" stroke="#33272A" stroke-width="3"></rect>
+              <!-- Big Cute Ribbon Bow -->
+              <!-- Left Loop -->
+              <path d="M100,65 C70,30 40,40 60,65 C75,70 95,65 100,65 Z" fill="#FF6B8B" stroke="#33272A" stroke-width="3.5"></path>
+              <!-- Right Loop -->
+              <path d="M100,65 C130,30 160,40 140,65 C125,70 105,65 100,65 Z" fill="#FF6B8B" stroke="#33272A" stroke-width="3.5"></path>
+              <!-- Center Knot -->
+              <ellipse cx="100" cy="65" rx="11" ry="9" fill="#FA5252" stroke="#33272A" stroke-width="3"></ellipse>
+              <!-- Ribbon tails -->
+              <path d="M93,72 C80,95 65,105 55,108" fill="none" stroke="#FF6B8B" stroke-width="5" stroke-linecap="round"></path>
+              <path d="M107,72 C120,95 135,105 145,108" fill="none" stroke="#FF6B8B" stroke-width="5" stroke-linecap="round"></path>
+
+              <!-- Cute Smiling Face on Gift Box -->
+              <circle cx="75" cy="120" r="4" fill="#33272A"></circle>
+              <circle cx="125" cy="120" r="4" fill="#33272A"></circle>
+              <!-- Cheeks -->
+              <ellipse cx="68" cy="126" rx="6" ry="3.5" fill="#FF8FAB" opacity="0.75"></ellipse>
+              <ellipse cx="132" cy="126" rx="6" ry="3.5" fill="#FF8FAB" opacity="0.75"></ellipse>
+              <!-- Cute Smile -->
+              <path d="M96,128 Q100,134 104,128" fill="none" stroke="#33272A" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+            <div class="absolute -bottom-2 bg-white/95 px-3 py-1 rounded-full text-xs font-hand text-pink-600 font-bold border border-pink-200 shadow-sm animate-bounce">
+              Tap the box! 🎁
+            </div>
+          </div>
+        </div>
+
+        <!-- Greeting Headings (Editable) -->
+        <div class="mt-4 bg-white/80 p-4 rounded-3xl border-2 border-dashed border-pink-300 shadow-md max-w-xs">
+          <p class="font-hand text-2xl text-pink-500 font-bold tracking-wide">Hey Bestie! 🌸</p>
+          <h2 class="font-script text-3xl font-extrabold text-stone-800 my-1 leading-tight">It's Your Special Day!</h2>
+          <p class="font-hand text-xl text-stone-600">No matter where life takes us, you will always be special&nbsp; ✨</p>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="w-full pb-4 flex flex-col items-center gap-2 z-20">
+        <button onclick="goToScreen(2); triggerSparkles();" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 text-white font-fun text-lg font-bold shadow-lg shadow-pink-200/80 hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 border-2 border-white">
+          <span>Open Your Surprise</span>
+          <span class="text-xl">💌</span>
+        </button>
+        <span class="text-[11px] text-stone-400 font-sans">Swipe or tap to explore scrapbook</span>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: BIRTHDAY INTRO ==================== -->
+    <section id="screen-2" class="screen-panel flex-1 flex flex-col justify-between p-6 paper-texture relative hidden">
+      <!-- Decorative Washi Tapes -->
+      <div class="washi-tape washi-tape-blue -top-2 right-12 w-32 rotate-2"></div>
+      <div class="washi-tape washi-tape-dots bottom-3 left-4 w-28 -rotate-3"></div>
+
+      <!-- Top Header Navigation -->
+      <div class="flex items-center justify-between z-10">
+        <button onclick="goToScreen(1)" class="w-8 h-8 rounded-full bg-white border border-stone-200 shadow-sm flex items-center justify-center text-stone-600 hover:bg-stone-50">
+          ←
+        </button>
+        <div class="font-hand text-xl font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+          Page 02 • Introduction
+        </div>
+        <div class="w-8"></div>
+      </div>
+
+      <!-- Scrapbook Collage Greeting -->
+      <div class="my-auto flex flex-col items-center">
+        
+        <!-- Polaroid Frame with Birthday Girl's Image -->
+        <div class="polaroid -rotate-3 relative mb-5 cursor-pointer max-w-[240px]">
+          <div class="washi-tape washi-tape-pink -top-3 left-1/2 -translate-x-1/2 w-20"></div>
+          <div class="overflow-hidden rounded-lg aspect-[4/5] bg-stone-100 relative group">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyYF2b9vGb5LetyBBwJmDKn7nT3q3T91ORdpwe2R1gym3KXr3-LaBmQ8fZmGW7875bt6mP8TxbBTDrb_txCOd3ddJdwzFR0nSmC-yAhS1-qM5f0uMjJcTUQTNqghkFYw0PEdG2tBQoqm3jg-m6WQwCm3y2BV9cI4xzXexBwOCpB5wkRxIArXaknynbfD4UKjVLphHRTe-RPgjOm2pOjZHuqDvRT3NphZkRGu-oK6M_cYbXdePUnftFOg" id="intro-hero-img" alt="Birthday Friend" class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-300">
+            <!-- Replace image hint overlay -->
+            <label class="absolute inset-0 bg-black/40 text-white text-[11px] font-bold flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+              <span>📷 Click to change photo</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'intro-hero-img')">
+            </label>
+          </div>
+          <!-- Cute Handwritten caption below polaroid -->
+          <div class="mt-3 text-center">
+            <p class="font-script text-2xl font-bold text-stone-800">Happy Birthday Ananya! 💕</p>
+            <p class="font-hand text-lg text-pink-500 font-bold">The prettiest smile on earth</p>
+          </div>
+        </div>
+
+        <!-- Korean Scrapbook Message Box -->
+        <div class="bg-amber-50/90 border-2 border-stone-800/80 rounded-2xl p-4 shadow-[4px_4px_0px_#33272A] w-full text-center relative mt-1">
+          <!-- Small cute bear sticker in corner -->
+          <div class="absolute -top-5 -right-3 text-3xl">🧸</div>
+          <p class="font-hand text-2xl text-stone-800 leading-snug font-bold">
+            "Another 365 days of making everyone around you laugh, smile, and feel blessed!"
+          </p>
+          <div class="flex items-center justify-center gap-2 mt-2 pt-2 border-t border-amber-200">
+            <span class="text-xs bg-rose-100 text-rose-700 font-bold px-2 py-0.5 rounded-full font-sans">#BirthdayQueen</span>
+            <span class="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full font-sans">#AlwaysShining</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Next CTA -->
+      <div class="w-full pb-4 flex justify-between items-center gap-3 z-20">
+        <button onclick="goToScreen(1)" class="py-3 px-4 rounded-xl bg-stone-100 text-stone-700 font-bold text-sm border border-stone-300">
+          Back
+        </button>
+        <button onclick="goToScreen(3); triggerSparkles();" class="flex-1 py-3.5 px-6 rounded-xl bg-purple-500 hover:bg-purple-600 text-white font-fun font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+          <span>Make a Wish &amp; Blow Cake</span>
+          <span>🎂 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: INTERACTIVE BIRTHDAY CAKE ==================== -->
+    <section id="screen-3" class="screen-panel flex-1 flex flex-col justify-between p-6 gingham-pattern relative hidden">
+      <!-- Washi Tape -->
+      <div class="washi-tape washi-tape-yellow -top-2 left-10 w-28 -rotate-2"></div>
+      
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between z-10">
+        <button onclick="goToScreen(2)" class="w-8 h-8 rounded-full bg-white border border-stone-200 shadow-sm flex items-center justify-center text-stone-600">
+          ←
+        </button>
+        <div class="font-hand text-xl font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full border border-pink-200">
+          Page 03 • Cake Ceremony
+        </div>
+        <div class="w-8"></div>
+      </div>
+
+      <!-- Main Cake Stage -->
+      <div class="my-auto flex flex-col items-center text-center w-full">
+        <div class="bg-white/90 backdrop-blur-sm border-2 border-stone-800 rounded-3xl p-5 shadow-[4px_4px_0px_#33272A] w-full max-w-sm relative">
+          
+          <h3 class="font-script text-2xl font-black text-purple-700 mb-1">
+            Light the Candles &amp; Make a Wish!
+          </h3>
+          <p class="font-hand text-lg text-stone-600 mb-4" id="cake-instruction-text">Hooray! The candles have been blown and your wish is flying up to the stars! 🌟</p>
+
+          <!-- SVG Big Illustrated Tier Cake with Candles -->
+          <div class="relative w-64 h-56 mx-auto my-2">
+            <svg class="w-full h-full" viewBox="0 0 240 220">
+              <!-- Cake Stand Plate -->
+              <ellipse cx="120" cy="205" rx="95" ry="12" fill="#E2DCF7" stroke="#33272A" stroke-width="3"></ellipse>
+              <path d="M100,205 L105,218 L135,218 L140,205 Z" fill="#C4B5FD" stroke="#33272A" stroke-width="2.5"></path>
+
+              <!-- Bottom Cake Tier (Strawberry Pink with Cream Frosting) -->
+              <path d="M35,150 Q120,165 205,150 L205,190 Q120,205 35,190 Z" fill="#F472B6" stroke="#33272A" stroke-width="3"></path>
+              <!-- Bottom Scallop Drips -->
+              <path d="M35,150 Q45,168 55,150 Q65,168 75,150 Q85,168 95,150 Q105,168 115,150 Q125,168 135,150 Q145,168 155,150 Q165,168 175,150 Q185,168 195,150 Q205,168 205,150" fill="#FFFBEB" stroke="#33272A" stroke-width="2"></path>
+              <!-- Decorative pearls on bottom tier -->
+              <circle cx="60" cy="180" r="4" fill="#FEF08A"></circle>
+              <circle cx="90" cy="183" r="4" fill="#BAE6FD"></circle>
+              <circle cx="120" cy="184" r="4" fill="#FBCFE8"></circle>
+              <circle cx="150" cy="183" r="4" fill="#FEF08A"></circle>
+              <circle cx="180" cy="180" r="4" fill="#BAE6FD"></circle>
+
+              <!-- Middle Cake Tier (Soft Lavender & Blueberries) -->
+              <path d="M55,105 Q120,120 185,105 L185,145 Q120,160 55,145 Z" fill="#C084FC" stroke="#33272A" stroke-width="3"></path>
+              <!-- Middle Tier Drips -->
+              <path d="M55,105 Q68,122 80,105 Q92,122 105,105 Q118,122 132,105 Q145,122 160,105 Q172,122 185,105" fill="#FFFFFF" stroke="#33272A" stroke-width="2"></path>
+              <!-- Strawberries / Cherries on Tier -->
+              <circle cx="80" cy="100" r="7" fill="#EF4444" stroke="#33272A" stroke-width="1.5"></circle>
+              <circle cx="120" cy="98" r="8" fill="#EF4444" stroke="#33272A" stroke-width="1.5"></circle>
+              <circle cx="160" cy="100" r="7" fill="#EF4444" stroke="#33272A" stroke-width="1.5"></circle>
+
+              <!-- Top Cake Tier (Pastel Butter Yellow) -->
+              <path d="M75,65 Q120,78 165,65 L165,100 Q120,112 75,100 Z" fill="#FDE047" stroke="#33272A" stroke-width="3"></path>
+              <ellipse cx="120" cy="65" rx="45" ry="12" fill="#FEF9C3" stroke="#33272A" stroke-width="2.5"></ellipse>
+
+              <!-- Candle 1 (Left - Blue Striped) -->
+              <g id="candle-group-1" class="cursor-pointer" onclick="toggleCandle(1)">
+                <rect x="90" y="30" width="8" height="35" rx="3" fill="#60A5FA" stroke="#33272A" stroke-width="2"></rect>
+                <line x1="90" y1="38" x2="98" y2="35" stroke="#FFFFFF" stroke-width="2"></line>
+                <line x1="90" y1="48" x2="98" y2="45" stroke="#FFFFFF" stroke-width="2"></line>
+                <line x1="90" y1="58" x2="98" y2="55" stroke="#FFFFFF" stroke-width="2"></line>
+                <!-- Wick -->
+                <line x1="94" y1="30" x2="94" y2="22" stroke="#33272A" stroke-width="2"></line>
+                <!-- Flame -->
+                <g id="flame-1" class="flame-anim hidden">
+                  <ellipse cx="94" cy="14" rx="5.5" ry="9" fill="#FB923C"></ellipse>
+                  <ellipse cx="94" cy="15" rx="3" ry="5.5" fill="#FEF08A"></ellipse>
+                </g>
+                <text id="smoke-1" x="88" y="15" font-size="14">💨</text>
+              </g>
+
+              <!-- Candle 2 (Center - Pink Striped) -->
+              <g id="candle-group-2" class="cursor-pointer" onclick="toggleCandle(2)">
+                <rect x="116" y="24" width="8" height="40" rx="3" fill="#F472B6" stroke="#33272A" stroke-width="2"></rect>
+                <line x1="116" y1="34" x2="124" y2="31" stroke="#FFFFFF" stroke-width="2"></line>
+                <line x1="116" y1="44" x2="124" y2="41" stroke="#FFFFFF" stroke-width="2"></line>
+                <line x1="116" y1="54" x2="124" y2="51" stroke="#FFFFFF" stroke-width="2"></line>
+                <!-- Wick -->
+                <line x1="120" y1="24" x2="120" y2="16" stroke="#33272A" stroke-width="2"></line>
+                <!-- Flame -->
+                <g id="flame-2" class="flame-anim hidden">
+                  <ellipse cx="120" cy="8" rx="6" ry="10" fill="#FB923C"></ellipse>
+                  <ellipse cx="120" cy="9" rx="3.5" ry="6" fill="#FEF08A"></ellipse>
+                </g>
+                <text id="smoke-2" x="114" y="9" font-size="14">💨</text>
+              </g>
+
+              <!-- Candle 3 (Right - Mint Green Striped) -->
+              <g id="candle-group-3" class="cursor-pointer" onclick="toggleCandle(3)">
+                <rect x="142" y="30" width="8" height="35" rx="3" fill="#34D399" stroke="#33272A" stroke-width="2"></rect>
+                <line x1="142" y1="38" x2="150" y2="35" stroke="#FFFFFF" stroke-width="2"></line>
+                <line x1="142" y1="48" x2="150" y2="45" stroke="#FFFFFF" stroke-width="2"></line>
+                <line x1="142" y1="58" x2="150" y2="55" stroke="#FFFFFF" stroke-width="2"></line>
+                <!-- Wick -->
+                <line x1="146" y1="30" x2="146" y2="22" stroke="#33272A" stroke-width="2"></line>
+                <!-- Flame -->
+                <g id="flame-3" class="flame-anim hidden">
+                  <ellipse cx="146" cy="14" rx="5.5" ry="9" fill="#FB923C"></ellipse>
+                  <ellipse cx="146" cy="15" rx="3" ry="5.5" fill="#FEF08A"></ellipse>
+                </g>
+                <text id="smoke-3" x="140" y="14" font-size="14">💨</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Candle Status Indicators -->
+          <div class="flex justify-center gap-2 mt-2">
+            <button onclick="toggleCandle(1)" class="text-xs px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-bold hover:bg-blue-100">
+              Candle 1 🔥
+            </button>
+            <button onclick="toggleCandle(2)" class="text-xs px-2.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-pink-700 font-bold hover:bg-pink-100">
+              Candle 2 🔥
+            </button>
+            <button onclick="toggleCandle(3)" class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold hover:bg-emerald-100">
+              Candle 3 🔥
+            </button>
+          </div>
+
+          <!-- Blow Out Candles CTA Button -->
+          <button id="blow-btn" onclick="blowCandlesAction()" class="mt-4 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-stone-900 font-fun text-lg font-bold shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 border-2 border-stone-800"><span>✨ All Wishes Made! Relight Candles 🕯️</span></button>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="w-full pb-4 flex justify-between items-center gap-3 z-20">
+        <button onclick="goToScreen(2)" class="py-3 px-4 rounded-xl bg-white text-stone-700 font-bold text-sm border border-stone-300">
+          Back
+        </button>
+        <button onclick="goToScreen(4); triggerSparkles();" class="flex-1 py-3.5 px-6 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-fun font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+          <span>Read Personal Letter</span>
+          <span>💌 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: PERSONAL SCRAPBOOK LETTER ==================== -->
+    <section id="screen-4" class="screen-panel flex-1 flex flex-col justify-between p-6 paper-texture relative hidden">
+      <!-- Washi Tape -->
+      <div class="washi-tape washi-tape-pink -top-2 right-8 w-28 rotate-1"></div>
+      <div class="washi-tape washi-tape-blue top-8 left-4 w-20 -rotate-45"></div>
+
+      <!-- Top Navigation -->
+      <div class="flex items-center justify-between z-10 mb-2">
+        <button onclick="goToScreen(3)" class="w-8 h-8 rounded-full bg-white border border-stone-200 shadow-sm flex items-center justify-center text-stone-600">
+          ←
+        </button>
+        <div class="font-hand text-xl font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+          Page 04 • Secret Letter
+        </div>
+        <div class="w-8"></div>
+      </div>
+
+      <!-- Scrapbook Letter Container -->
+      <div class="flex-1 overflow-y-auto pr-1 my-2">
+        <div class="bg-[#FFFDF6] border-2 border-amber-200/90 rounded-2xl p-5 shadow-sm relative">
+          
+          <!-- Stamp and Date in top right -->
+          <div class="flex justify-between items-start mb-3 border-b border-amber-200/60 pb-3">
+            <div>
+              <span class="text-xs uppercase tracking-widest font-sans font-black text-rose-400">Special Delivery</span>
+              <h4 class="font-script text-2xl font-bold text-stone-800">Hey Sweetheart,</h4>
+            </div>
+            <!-- Vintage Postage Stamp -->
+            <div class="w-14 h-16 border-2 border-dashed border-rose-300 bg-rose-50 rounded p-1 flex flex-col items-center justify-center text-center rotate-3 shadow-xs">
+              <span class="text-lg">💌</span>
+              <span class="text-[9px] font-sans font-bold text-rose-500">November 29</span>
+            </div>
+          </div>
+
+          <!-- Small friend's photo insert next to letter body -->
+          <div class="float-right ml-3 mb-2 p-1.5 bg-white border border-stone-300 rounded-lg shadow-sm rotate-2 w-28 group relative">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuASV1OHIw9Edt9GyZz9FjZ5XpDDijFlpWKVkrILvEWS73HdIs_aRp8Dth6_Vcns9HEjSF0qMR4fqdIo0fwqwR341Fm2H22CkmJwa-_7kusvJePJNuPrydFb3FMlPWgiHCfdPkiNeayU6WFtaqnBsXREcjhuysVmiHmd5DHiI7WX_SKzhRdSOJlU4KcsKFOcs8n_LFV2SUyBdugHTdli8nPxkf3ZuT4I8nhNrXj-c2Wxxa1a-6w_frQazw" id="letter-friend-img" class="w-full aspect-[4/5] object-cover rounded" alt="Friend photo">
+            <label class="absolute inset-0 bg-black/40 text-white text-[9px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded cursor-pointer">
+              <span>Change Photo</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'letter-friend-img')">
+            </label>
+            <p class="text-[10px] text-center font-hand text-pink-600 mt-1">Pure joy 💖</p>
+          </div>
+
+          <!-- Handwritten Letter Body (Fully Editable) -->
+          <div class="font-hand text-xl text-stone-800 space-y-3 leading-relaxed">
+            <p>
+              Happy Birthday to the most amazing human being! I thought about writing something super poetic, but really, you already know how genuinely incredible you are.
+            </p>
+            <p>
+              Thank you for all the endless laughs, late-night deep talks, listening to my dramatic rants, and always being the brightest light in every room you enter.
+            </p>
+            <p>
+              This year, I wish you endless adventures, peace of mind, big career wins, and delicious food every single day!
+            </p>
+            <p class="pt-2 font-script text-2xl text-purple-700 font-bold">
+              Forever your biggest cheerleader &amp; partner-in-crime, 🌸
+            </p>
+          </div>
+
+          <!-- Stickers on Letter -->
+          <div class="flex items-center gap-3 mt-4 pt-3 border-t border-amber-200/60">
+            <span class="text-2xl animate-wiggle">🍒</span>
+            <span class="text-xs bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full font-hand font-bold text-base">Made with 100% love</span>
+            <span class="text-2xl animate-float">✨</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="w-full pb-4 flex justify-between items-center gap-3 z-20">
+        <button onclick="goToScreen(3)" class="py-3 px-4 rounded-xl bg-white text-stone-700 font-bold text-sm border border-stone-300">
+          Back
+        </button>
+        <button onclick="goToScreen(5); triggerSparkles();" class="flex-1 py-3.5 px-6 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-fun font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+          <span>Explore Photo Scrapbook</span>
+          <span>📷 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: SCRAPBOOK PHOTO MEMORIES COLLAGE ==================== -->
+    <section id="screen-5" class="screen-panel flex-1 flex flex-col justify-between p-4 paper-texture relative hidden">
+      <!-- Washi Tape -->
+      <div class="washi-tape washi-tape-yellow -top-2 left-1/3 w-36 rotate-1"></div>
+
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between z-10 px-2 pt-1 mb-2">
+        <button onclick="goToScreen(4)" class="w-8 h-8 rounded-full bg-white border border-stone-200 shadow-sm flex items-center justify-center text-stone-600">
+          ←
+        </button>
+        <div class="text-center">
+          <div class="font-hand text-2xl font-bold text-purple-700">Memory Scrapbook</div>
+          <p class="text-[11px] text-stone-500 font-sans">Featuring your uploaded photographs • Click to replace any photo</p>
+        </div>
+        <div class="w-8"></div>
+      </div>
+
+      <!-- Scrollable Scrapbook Collage Grid (Supporting all uploaded images) -->
+      <div class="flex-1 overflow-y-auto px-1 py-2 space-y-4">
+
+        <!-- Photo Row 1: Two Polaroids with Washi Tape -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Photo 1: Rose Silk Dress -->
+          <div class="polaroid -rotate-3 relative group">
+            <div class="washi-tape washi-tape-pink -top-2.5 left-4 w-16"></div>
+            <div class="aspect-[3/4] overflow-hidden rounded bg-stone-100 relative">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyYF2b9vGb5LetyBBwJmDKn7nT3q3T91ORdpwe2R1gym3KXr3-LaBmQ8fZmGW7875bt6mP8TxbBTDrb_txCOd3ddJdwzFR0nSmC-yAhS1-qM5f0uMjJcTUQTNqghkFYw0PEdG2tBQoqm3jg-m6WQwCm3y2BV9cI4xzXexBwOCpB5wkRxIArXaknynbfD4UKjVLphHRTe-RPgjOm2pOjZHuqDvRT3NphZkRGu-oK6M_cYbXdePUnftFOg" id="scrapbook-img-1" class="w-full h-full object-cover" alt="Memory 1">
+              <label class="absolute inset-0 bg-black/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                <span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'scrapbook-img-1')">
+              </label>
+            </div>
+            <p class="font-hand text-lg text-center text-stone-700 mt-2 font-bold leading-tight">Floral Gardens 🌺</p>
+          </div>
+
+          <!-- Photo 2: White Chikankari Kurti -->
+          <div class="polaroid rotate-3 relative group">
+            <div class="washi-tape washi-tape-blue -top-2.5 right-4 w-16"></div>
+            <div class="aspect-[3/4] overflow-hidden rounded bg-stone-100 relative">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuASV1OHIw9Edt9GyZz9FjZ5XpDDijFlpWKVkrILvEWS73HdIs_aRp8Dth6_Vcns9HEjSF0qMR4fqdIo0fwqwR341Fm2H22CkmJwa-_7kusvJePJNuPrydFb3FMlPWgiHCfdPkiNeayU6WFtaqnBsXREcjhuysVmiHmd5DHiI7WX_SKzhRdSOJlU4KcsKFOcs8n_LFV2SUyBdugHTdli8nPxkf3ZuT4I8nhNrXj-c2Wxxa1a-6w_frQazw" id="scrapbook-img-2" class="w-full h-full object-cover" alt="Memory 2">
+              <label class="absolute inset-0 bg-black/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                <span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'scrapbook-img-2')">
+              </label>
+            </div>
+            <p class="font-hand text-lg text-center text-stone-700 mt-2 font-bold leading-tight">That Glow ✨</p>
+          </div>
+        </div>
+
+        <!-- Photo Row 2: Wide Film Strip Style with Flowers & Gift Box -->
+        <div class="bg-white p-3 rounded-2xl border-2 border-stone-800 shadow-[3px_3px_0px_#33272A] relative">
+          <div class="washi-tape washi-tape-yellow -top-3 right-6 w-24"></div>
+          <div class="flex items-center gap-3">
+            <div class="w-1/2 aspect-square rounded-xl overflow-hidden relative group">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3uuad9l-djDsz6TYeBvxJgOVm_5tdxCo9Z1GXhX232myADikU-yHvKXDR9S1JGdH8n9TyK15u79CU4PgHhFCznC3oDGItsduIMqKn_RbDTI0ScU3WY-LbNqBBxRQeEOHn1i2rOadf69rpemVCVJ7b0DBJc4UsPHk7aSQASUCh18uJ5MtnV-AW140Yf-x_wnhBMJpX3H8d_Qs1vtruMMYpe2JRPgV9mij-SRVxHi2nwxnNi9lTeu9Sig" id="scrapbook-img-3" class="w-full h-full object-cover" alt="Memory 3">
+              <label class="absolute inset-0 bg-black/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                <span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'scrapbook-img-3')">
+              </label>
+            </div>
+            <div class="w-1/2">
+              <span class="text-xs bg-pink-100 text-pink-700 font-bold px-2 py-0.5 rounded-full font-sans">Special Moment</span>
+              <h5 class="font-script text-xl font-bold text-stone-800 mt-1">Flower Surprise! 💐</h5>
+              <p class="font-hand text-base text-stone-600 leading-snug mt-1">
+                "Surrounded by colorful blooms and sweet surprises."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Row 3: Two Polaroids (Teal Brick Wall & Green Saree) -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Photo 4: Teal Brick Background -->
+          <div class="polaroid rotate-2 relative group">
+            <div class="washi-tape washi-tape-dots -top-2.5 left-4 w-16"></div>
+            <div class="aspect-[3/4] overflow-hidden rounded bg-stone-100 relative">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBANS0r6bnB78VEDhrCn3vQJxw56gNAwTsLWKImiDhahTgWn5hteGdVhECfeoQ7ewKMCOQ8IM6dVYbk-6bZF7sGRbBVI9WEwgezh_RNjd-RWJ6UHIxFzHznoplZfLR1kO8O8MqWl0jwMskqwR2U5ml_iUkNerKo7YKut4n_BbQgiNaTXg3RT1MbBmWqWuBdMVmS9y94R9ZPrGWNx8CKqo0q33FBz9jcAeX1jyjwbD21zLE-48VWv8RlEg" id="scrapbook-img-4" class="w-full h-full object-cover" alt="Memory 4">
+              <label class="absolute inset-0 bg-black/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                <span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'scrapbook-img-4')">
+              </label>
+            </div>
+            <p class="font-hand text-lg text-center text-stone-700 mt-2 font-bold leading-tight">Cafe Cozy Vibes ☕</p>
+          </div>
+
+          <!-- Photo 5: Olive Green & Mehndi -->
+          <div class="polaroid -rotate-2 relative group">
+            <div class="washi-tape washi-tape-pink -top-2.5 right-4 w-16"></div>
+            <div class="aspect-[3/4] overflow-hidden rounded bg-stone-100 relative">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjxUMMpt-uZmGtrPpbhkwyVAJQJQduxUvhMvVrY353W7mZZe5jPed0VcAFF30mmnI-1G8JH_IR18Qz1vrWpBqm8iWqYvT2s7UZQJmKpqoH34rY4tgara3vaUFIK_8HAyj4GLwLc2ntUaLM3dIjjwAMULHp5tYG7JShrSRdjSxfn3F5OqB10Sgcr0JdO1HNCOwrQpAAlqmqoBkLE-nKV223AR9R2eXUHda4pR03zfpBPEkIivzHM3lSXg" id="scrapbook-img-5" class="w-full h-full object-cover" alt="Memory 5">
+              <label class="absolute inset-0 bg-black/40 text-white text-[10px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                <span>Upload</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'scrapbook-img-5')">
+              </label>
+            </div>
+            <p class="font-hand text-lg text-center text-stone-700 mt-2 font-bold leading-tight">Mehndi Days 🌿</p>
+          </div>
+        </div>
+
+        <!-- Photo Row 4: Blue Saree and Fun Collage Card -->
+        <div class="bg-amber-50/90 border-2 border-stone-800 rounded-2xl p-3 shadow-[3px_3px_0px_#33272A] flex items-center gap-3 relative">
+          <div class="w-1/3 aspect-[3/4] rounded-xl overflow-hidden relative group shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs2DTptY8qOmyr6gmWcXkaCW--kgffxquhFoV-CmJQvSb3GPdzOLeOIdebz0JzjafDbgJOBdNDkLkH-zazViKJuUSQEuSLWsuEGVhYMQKW8DqEyHu5kSwZCCV-BBe-UvnO2mW3fY3A9WuckKc7I1dm2GkiEvLXFLTrrrkzm1VjHHCRMOla2-SLtUapoDARuOc9NFeBgfj7BUFhvmLjwn2NwZjseatgzw5COGT8vL05nfN-PtiShyPNiw" id="scrapbook-img-6" class="w-full h-full object-cover" alt="Memory 6">
+            <label class="absolute inset-0 bg-black/40 text-white text-[9px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+              <span>Upload</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewUserImage(event, 'scrapbook-img-6')">
+            </label>
+          </div>
+          <div class="w-2/3">
+            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full font-sans">Elegance</span>
+            <h5 class="font-script text-xl font-bold text-stone-800 mt-1">Traditional Grace 🪷</h5>
+            <p class="font-hand text-base text-stone-600 leading-snug mt-1">
+              Every picture holds a thousand warm memories we will cherish forever.
+            </p>
+          </div>
+        </div>
+
+        <!-- Scrapbook Photo Slots (Up to 10 photos supported) -->
+        <div class="bg-white p-3 rounded-2xl border border-stone-200 shadow-sm text-center">
+          <p class="font-hand text-lg text-stone-600 mb-2 font-bold">Add More Polaroids to Your Scrapbook 📷</p>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="aspect-square bg-pink-50 rounded-lg border-2 border-dashed border-pink-300 flex flex-col items-center justify-center text-pink-500 cursor-pointer hover:bg-pink-100 text-xs font-hand font-bold">
+              <span>+ Photo 7</span>
+            </div>
+            <div class="aspect-square bg-blue-50 rounded-lg border-2 border-dashed border-blue-300 flex flex-col items-center justify-center text-blue-500 cursor-pointer hover:bg-blue-100 text-xs font-hand font-bold">
+              <span>+ Photo 8</span>
+            </div>
+            <div class="aspect-square bg-yellow-50 rounded-lg border-2 border-dashed border-yellow-300 flex flex-col items-center justify-center text-yellow-600 cursor-pointer hover:bg-yellow-100 text-xs font-hand font-bold">
+              <span>+ Photo 9</span>
+            </div>
+            <div class="aspect-square bg-purple-50 rounded-lg border-2 border-dashed border-purple-300 flex flex-col items-center justify-center text-purple-600 cursor-pointer hover:bg-purple-100 text-xs font-hand font-bold">
+              <span>+ Photo 10</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="w-full pb-4 pt-2 flex justify-between items-center gap-3 z-20">
+        <button onclick="goToScreen(4)" class="py-3 px-4 rounded-xl bg-white text-stone-700 font-bold text-sm border border-stone-300">
+          Back
+        </button>
+        <button onclick="goToScreen(6); triggerConfettiCannon();" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:opacity-95 text-white font-fun font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+          <span>Open Final Surprise!</span>
+          <span>🎁 ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: FINAL SURPRISE & WISH ==================== -->
+    <section id="screen-6" class="screen-panel flex-1 flex flex-col justify-between p-6 blue-gingham relative">
+      <!-- Washi Tape -->
+      <div class="washi-tape washi-tape-pink -top-2 left-8 w-28 -rotate-3"></div>
+      <div class="washi-tape washi-tape-yellow top-4 right-8 w-24 rotate-4"></div>
+
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between z-10">
+        <button onclick="goToScreen(5)" class="w-8 h-8 rounded-full bg-white border border-stone-200 shadow-sm flex items-center justify-center text-stone-600">
+          ←
+        </button>
+        <div class="font-hand text-xl font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+          Page 06 • Final Wish
+        </div>
+        <div class="w-8"></div>
+      </div>
+
+      <!-- Celebration Card -->
+      <div class="my-auto flex flex-col items-center text-center">
+        <!-- Floating Celebratory Icon -->
+        <div class="relative w-28 h-28 mb-3 flex items-center justify-center">
+          <div class="absolute inset-0 bg-yellow-200/50 rounded-full animate-ping"></div>
+          <div class="w-24 h-24 bg-white rounded-full border-4 border-stone-800 flex items-center justify-center shadow-[4px_4px_0px_#33272A] z-10">
+            <span class="text-5xl animate-bounce">💖</span>
+          </div>
+        </div>
+
+        <div class="bg-white/95 border-2 border-stone-800 rounded-3xl p-6 shadow-[5px_5px_0px_#33272A] w-full max-w-sm relative">
+          <!-- Decorative Tape on card -->
+          <div class="washi-tape washi-tape-dots -top-3 left-1/2 -translate-x-1/2 w-28"></div>
+
+          <span class="inline-block bg-pink-100 text-pink-700 text-xs font-bold px-3 py-1 rounded-full font-sans mb-2">
+            The Greatest Year Ahead!
+          </span>
+
+          <h2 class="font-script text-3xl font-black text-stone-900 leading-tight">
+            Happy Birthday Toishi! 🎉
+          </h2>
+
+          <p class="font-hand text-2xl text-purple-600 font-bold my-3 leading-snug">
+            "May all your wildest dreams, sweetest wishes, and secret goals come true this year!"
+          </p>
+
+          <p class="font-sans text-xs text-stone-500 leading-relaxed">
+            You are deeply loved, endlessly appreciated, and celebrated every single day. Here's to making infinite more joyful memories together!
+          </p>
+
+          <!-- Interactive Love Counter / Heart Tap -->
+          <div class="mt-4 pt-4 border-t-2 border-dashed border-stone-200 flex flex-col items-center gap-2">
+            <button onclick="sendLoveHeart()" class="px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-fun text-sm font-bold shadow-md active:scale-90 transition-all flex items-center gap-2">
+              <span class="animate-pulse">❤️</span> Send Birthday Love (<span id="love-count">99</span>)
+            </button>
+            <span class="text-[11px] text-stone-400 font-sans">Tap the heart to send warm hugs!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="w-full pb-4 flex flex-col gap-2 z-20">
+        <button onclick="triggerConfettiCannon()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-400 to-purple-400 text-white font-fun text-lg font-bold shadow-lg shadow-pink-200 border-2 border-white active:scale-95 transition-all flex items-center justify-center gap-2">
+          <span>Explode Confetti! 🎊</span>
+        </button>
+        <button onclick="goToScreen(1)" class="w-full py-2.5 text-center text-xs font-bold text-stone-600 hover:text-stone-900 font-sans">
+          ↺ Replay Birthday Scrapbook from Start
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Indicator Bar (iPhone Home Bar) -->
+    <div class="py-2 flex justify-center items-center bg-transparent z-40">
+      <div class="w-32 h-1 bg-stone-400/60 rounded-full"></div>
+    </div>
+  </main>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Screen Navigation Controller
+    let currentScreen = 1;
+    const totalScreens = 6;
+
+    function goToScreen(screenNumber) {
+      currentScreen = screenNumber;
+
+      // Update screen visibility
+      for (let i = 1; i <= totalScreens; i++) {
+        const screenEl = document.getElementById(`screen-${i}`);
+        const tabEl = document.getElementById(`tab-${i}`);
+        
+        if (screenEl) {
+          if (i === screenNumber) {
+            screenEl.classList.remove('hidden');
+          } else {
+            screenEl.classList.add('hidden');
+          }
+        }
+
+        if (tabEl) {
+          if (i === screenNumber) {
+            tabEl.className = "px-3 py-1 text-xs font-bold rounded-full transition-all bg-pink-500 text-white shadow-sm";
+          } else {
+            tabEl.className = "px-3 py-1 text-xs font-bold rounded-full transition-all text-stone-600 hover:bg-pink-100";
+          }
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Candle lighting and blowing interaction
+    const candleStates = { 1: true, 2: true, 3: true };
+
+    function toggleCandle(id) {
+      candleStates[id] = !candleStates[id];
+      const flame = document.getElementById(`flame-${id}`);
+      const smoke = document.getElementById(`smoke-${id}`);
+
+      if (flame && smoke) {
+        if (candleStates[id]) {
+          flame.classList.remove('hidden');
+          smoke.classList.add('hidden');
+        } else {
+          flame.classList.add('hidden');
+          smoke.classList.remove('hidden');
+        }
+      }
+      checkAllCandles();
+    }
+
+    function checkAllCandles() {
+      const anyLit = candleStates[1] || candleStates[2] || candleStates[3];
+      const blowBtn = document.getElementById('blow-btn');
+      const instructionText = document.getElementById('cake-instruction-text');
+
+      if (!anyLit) {
+        blowBtn.innerHTML = "<span>✨ All Wishes Made! Relight Candles 🕯️</span>";
+        instructionText.innerText = "Hooray! The candles have been blown and your wish is flying up to the stars! 🌟";
+      } else {
+        blowBtn.innerHTML = "<span>🌬️ Blow the Candles!</span>";
+        instructionText.innerText = "Tap each candle to light, or press 'Blow Candles' to make your wish come true! ✨";
+      }
+    }
+
+    function blowCandlesAction() {
+      const anyLit = candleStates[1] || candleStates[2] || candleStates[3];
+      if (anyLit) {
+        // Extinguish all
+        [1, 2, 3].forEach(id => {
+          candleStates[id] = false;
+          const flame = document.getElementById(`flame-${id}`);
+          const smoke = document.getElementById(`smoke-${id}`);
+          if (flame) flame.classList.add('hidden');
+          if (smoke) smoke.classList.remove('hidden');
+        });
+        triggerConfettiCannon();
+        checkAllCandles();
+      } else {
+        // Relight all
+        [1, 2, 3].forEach(id => {
+          candleStates[id] = true;
+          const flame = document.getElementById(`flame-${id}`);
+          const smoke = document.getElementById(`smoke-${id}`);
+          if (flame) flame.classList.remove('hidden');
+          if (smoke) smoke.classList.add('hidden');
+        });
+        checkAllCandles();
+      }
+    }
+
+    // Confetti Explosion
+    function triggerConfettiCannon() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#FCD5CE', '#FEF08A', '#BAE6FD', '#E9D5FF', '#F472B6']
+        });
+      }
+    }
+
+    function triggerSparkles() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 30,
+          spread: 50,
+          startVelocity: 20,
+          ticks: 100,
+          origin: { y: 0.7 },
+          colors: ['#FDE047', '#FF8FAB', '#C084FC']
+        });
+      }
+    }
+
+    // Love Counter
+    let loveTotal = 99;
+    function sendLoveHeart() {
+      loveTotal++;
+      document.getElementById('love-count').innerText = loveTotal;
+      triggerSparkles();
+    }
+
+    // User Image Preview for instant replacement
+    function previewUserImage(event, targetImgId) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById(targetImgId).src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Play Cute Chime / Audio simulation
+    let isPlaying = false;
+    let audioCtx = null;
+
+    function toggleCuteMusic() {
+      const icon = document.getElementById('music-icon');
+      const text = document.getElementById('music-text');
+      
+      if (!isPlaying) {
+        isPlaying = true;
+        icon.innerText = "🎶";
+        text.innerText = "BGM Playing";
+        playHappyBirthdayTune();
+      } else {
+        isPlaying = false;
+        icon.innerText = "🎵";
+        text.innerText = "Play BGM";
+      }
+    }
+
+    // Gentle cute synth melody using Web Audio API (No external file needed!)
+    function playHappyBirthdayTune() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = new AudioContext();
+
+        // Happy Birthday melody notes in Hz
+        const notes = [
+          { f: 261.63, d: 0.3 }, // C4
+          { f: 261.63, d: 0.3 }, // C4
+          { f: 293.66, d: 0.6 }, // D4
+          { f: 261.63, d: 0.6 }, // C4
+          { f: 349.23, d: 0.6 }, // F4
+          { f: 329.63, d: 1.0 }, // E4
+          { f: 261.63, d: 0.3 }, // C4
+          { f: 261.63, d: 0.3 }, // C4
+          { f: 293.66, d: 0.6 }, // D4
+          { f: 261.63, d: 0.6 }, // C4
+          { f: 392.00, d: 0.6 }, // G4
+          { f: 349.23, d: 1.2 }  // F4
+        ];
+
+        let time = audioCtx.currentTime;
+
+        notes.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'triangle'; // Cute music box sound
+          osc.frequency.setValueAtTime(n.f, time);
+          
+          gain.gain.setValueAtTime(0.12, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + n.d);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(time);
+          osc.stop(time + n.d);
+          time += n.d + 0.08;
+        });
+
+        setTimeout(() => {
+          if (isPlaying) {
+            document.getElementById('music-icon').innerText = "🎵";
+            document.getElementById('music-text').innerText = "Replay BGM";
+            isPlaying = false;
+          }
+        }, (time - audioCtx.currentTime) * 1000);
+
+      } catch (e) {
+        console.log("Audio not supported or permitted yet");
+      }
+    }
+
+    // Dynamic Clock update
+    setInterval(() => {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const clock = document.getElementById('clock-display');
+      if (clock) clock.innerText = `${hours}:${mins}`;
+    }, 1000);
+  </script>
+
+
+
+
+
+
+<canvas width="1280" style="position: fixed; top: 0px; left: 0px; pointer-events: none; z-index: 100;" height="1121"></canvas></body></html>
